@@ -15,7 +15,7 @@ const texts = [
   "Really?",
   "You can't catch me!",
 ];
-const icons = ["🙁", "🙁", "🤨", "😟", "😢", "😮", "🤭"];
+const icons = ["🙁", "🙁", "🥺", "😟", "😢", "😮", "🤭"];
 let dodges = 0;
 let lastMove = 0;
 
@@ -132,7 +132,7 @@ if (window.visualViewport) {
 }
 
 function burstHearts() {
-  const emojis = ["❤️", "💕", "💖", "🧡"];
+  const emojis = ["❤️", "💕", "💖", "🧡", "🌸"];
   for (let i = 0; i < 30; i++) {
     const span = document.createElement("span");
     span.textContent = emojis[i % emojis.length];
@@ -147,7 +147,7 @@ function burstHearts() {
 }
 
 const successSound = new Audio("./sounds/crowd.mp3");
-successSound.volume = 0.7;
+successSound.volume = 0.5;
 
 yesBtn.addEventListener("click", () => {
   successSound.currentTime = 0;

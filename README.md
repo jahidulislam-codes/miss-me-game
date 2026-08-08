@@ -2,6 +2,24 @@
 
 A playful, single-page interactive web experience where a shy "No" button dodges the user's cursor or finger across the entire screen, while "Yes" leads to a warm, animated celebration message. Built as a lightweight, dependency-free HTML/CSS/JS mini-app — perfect as a fun surprise, a Valentine's gesture, or a small UI/animation showcase.
 
+## 🌐 Live Demo
+
+<div align="center">
+
+### ❤️ **Miss Me Game**
+
+**A fun little game to discover who might be missing you! 👀**
+
+<br>
+
+👉 **[🎮 PLAY MISS ME GAME](http://miss-me-game.vercel.app/)** 👈
+
+<br>
+
+_Click the button and find out... 💭❤️_
+
+</div>
+
 ## Features
 
 - **Runaway "No" button** — flees from the pointer/touch before it can ever be pressed, roaming freely across the full viewport.
@@ -34,19 +52,15 @@ do-you-miss-me.html   # Self-contained file — markup, styles, and logic
 - All interaction paths — `pointerenter`, `pointerdown`, `mouseenter`, `mousemove`, `touchstart`, `touchmove`, and `click` — are handled so the button relocates before any of them can register a "press."
 - The **Yes button** triggers a celebration state: the question/buttons hide, and an animated message with falling hearts fades in.
 
-## Customization
+## 🎨 Customization
 
-All content and styling live in the single HTML file, making it easy to adapt:
+You can easily customize the game by editing these files:
 
-| What                              | Where                                                                |
-| --------------------------------- | -------------------------------------------------------------------- |
-| Question text                     | `<p id="question">`                                                  |
-| Button labels / escalation stages | `texts` array in the `<script>` section                              |
-| Button expressions                | `icons` array in the `<script>` section                              |
-| Celebration message               | `#celebrate .title` / `.subtitle` in the markup                      |
-| Colors                            | Hex values in the `<style>` block (`#d4537e`, `#f4c0d1`, etc.)       |
-| Fonts                             | Google Fonts `<link>` in `<head>` and the `font-family` declarations |
-| Animation speed/easing            | `transition` properties on `#noBtn`                                  |
+- **`index.html`** — Change the content and structure.
+- **`style.css`** — Change colors, fonts, layout, and animations.
+- **`script.js`** — Change the game logic and interactions.
+
+                                 |
 
 ## Browser Support
 
@@ -55,3 +69,7 @@ Works in all modern evergreen browsers (Chrome, Safari, Firefox, Edge) on both d
 ## License
 
 Free to use, modify, and share for personal or commercial projects.
+
+👨‍💻 Author
+
+jahidulislam-codes

@@ -58,13 +58,27 @@ function clampToViewport() {
   noBtn.style.top = Math.min(Math.max(curY, margin), maxY) + "px";
 }
 
+function getMinDodgeDistance() {
+  const { w } = viewportSize();
+  if (w < 480) {
+    return 180;
+  }
+  if (w < 768) {
+    return 220;
+  }
+  return 300;
+}
+
 function dodge() {
   const now = performance.now();
+
   if (now - lastMove < 120) return;
+
   lastMove = now;
   dodges++;
 
   const idx = Math.min(dodges, texts.length - 1);
+
   noText.textContent = texts[idx];
   sadIcon.textContent = icons[idx];
 
@@ -74,24 +88,148 @@ function dodge() {
   noBtn.style.transitionDuration = speed + "s";
 
   const { w, h } = viewportSize();
+
   const btnW = noBtn.offsetWidth || 96;
-  const btnH = noBtn.offsetHeight || 46;
+  const btnH = noBtn.offsetHeight || 48;
+
   const maxX = Math.max(w - btnW - margin, margin);
   const maxY = Math.max(h - btnH - margin, margin);
 
-  const x = margin + Math.random() * (maxX - margin);
-  const y = margin + Math.random() * (maxY - margin);
+  // ================================
+  // No button-এর আগের অবস্থান
+  // ================================
 
-  noBtn.style.transform = "scale(0.92)";
-  noBtn.style.left = x + "px";
-  noBtn.style.top = y + "px";
+  const oldX = parseFloat(noBtn.style.left) || w / 2;
+  const oldY = parseFloat(noBtn.style.top) || h / 2;
 
-  setTimeout(
-    () => {
-      noBtn.style.transform = "scale(1)";
-    },
-    speed * 1000 * 0.55
-  );
+  // ================================
+  // Yes button-এর বর্তমান অবস্থান
+  // ================================
+
+  const yesRect = yesBtn.getBoundingClientRect();
+
+  // ================================
+  // Minimum distances
+  // ================================
+
+  // আগের No position থেকে minimum distance
+  const minMoveDistance = getMinDodgeDistance();
+
+  // Yes button থেকে safe distance
+  const yesSafeDistance = w < 480 ? 70 : 90;
+
+  let newX;
+  let newY;
+
+  let found = false;
+
+  // ================================
+  // Valid position খোঁজা
+  // ================================
+
+  for (let i = 0; i < 100; i++) {
+    const x = margin + Math.random() * Math.max(0, maxX - margin);
+
+    const y = margin + Math.random() * Math.max(0, maxY - margin);
+
+    // ================================
+    // ১. আগের No position থেকে দূরত্ব
+    // ================================
+
+    const distanceFromOld = Math.hypot(x - oldX, y - oldY);
+
+    if (distanceFromOld < minMoveDistance) {
+      continue;
+    }
+
+    // ================================
+    // ২. নতুন No button-এর center
+    // ================================
+
+    const noCenterX = x + btnW / 2;
+    const noCenterY = y + btnH / 2;
+
+    // ================================
+    // ৩. Yes button-এর center
+    // ================================
+
+    const yesCenterX = yesRect.left + yesRect.width / 2;
+
+    const yesCenterY = yesRect.top + yesRect.height / 2;
+
+    // ================================
+    // ৪. No center → Yes center distance
+    // ================================
+
+    const distanceFromYes = Math.hypot(
+      noCenterX - yesCenterX,
+      noCenterY - yesCenterY
+    );
+
+    // Yes-এর খুব কাছে হলে বাদ
+    if (distanceFromYes < yesSafeDistance) {
+      continue;
+    }
+
+    // ================================
+    // ৫. No button-এর পুরো area
+    //    Yes button-এর উপর যাচ্ছে কিনা
+    // ================================
+
+    const noLeft = x;
+    const noRight = x + btnW;
+
+    const noTop = y;
+    const noBottom = y + btnH;
+
+    // Yes-এর চারপাশে safe area
+    const safeLeft = yesRect.left - yesSafeDistance;
+
+    const safeRight = yesRect.right + yesSafeDistance;
+
+    const safeTop = yesRect.top - yesSafeDistance;
+
+    const safeBottom = yesRect.bottom + yesSafeDistance;
+
+    const overlapsYes =
+      noRight > safeLeft &&
+      noLeft < safeRight &&
+      noBottom > safeTop &&
+      noTop < safeBottom;
+
+    if (overlapsYes) {
+      continue;
+    }
+
+    // ================================
+    // সব শর্ত ঠিক আছে
+    // ================================
+
+    newX = x;
+    newY = y;
+
+    found = true;
+
+    break;
+  }
+
+  // ================================
+  // Valid position পাওয়া গেলে move
+  // ================================
+
+  if (found) {
+    noBtn.style.transform = "scale(0.92)";
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+
+    setTimeout(
+      () => {
+        noBtn.style.transform = "scale(1)";
+      },
+      speed * 1000 * 0.55
+    );
+  }
 }
 
 noBtn.addEventListener("pointerenter", dodge);
